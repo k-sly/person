@@ -8,36 +8,31 @@
                     <span class="name">K Sir</span>
                     <span class="desc">热爱学习，持续记录</span>
                     <div class="stats">
-                        <div class="stat">
-                            <span class="icon icon-article">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M6 3h8l4 4v14H6z" />
-                                    <path d="M14 3v4h4" />
-                                    <path d="M9 12h6M9 16h6" />
-                                </svg>
-                            </span>
+                        <div class="stat_main">
                             <span class="num">{{ mdList.length }}</span>
                             <span class="label">文章</span>
                         </div>
-                        <div class="stat">
-                            <span class="icon icon-category">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-                                </svg>
-                            </span>
-                            <span class="num">0</span>
-                            <span class="label">分类</span>
-                        </div>
-                        <div class="stat">
-                            <span class="icon icon-visitor">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                </svg>
-                            </span>
-                            <span class="num">0</span>
-                            <span class="label">访客</span>
+                        <div class="stat_times">
+                            <div class="stat_time">
+                                <span class="icon icon-date">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                                        <path d="M8 3v4M16 3v4M3 11h18" />
+                                    </svg>
+                                </span>
+                                <span class="label">建站时间</span>
+                                <span class="value">{{ buildDate }}</span>
+                            </div>
+                            <div class="stat_time">
+                                <span class="icon icon-runtime">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M12 7v5l3 2" />
+                                    </svg>
+                                </span>
+                                <span class="label">运营时间</span>
+                                <span class="value">{{ runDays }} 天</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -82,6 +77,29 @@
 import { onMounted, ref } from 'vue'
 import PageHeader from '../components/page_header.vue'
 import { parseFrontMatter, parseTags } from '../utils/markdown'
+
+// 建站日期：运营时间从这里开始计算
+const LAUNCH_DATE = '2026-12-12'
+
+// 把 2026-12-12 显示成 2026.12.12，更紧凑
+function formatBuildDate(dateStr) {
+    return dateStr.split('-').join('.')
+}
+
+// 计算已经运营的天数，建站当天算第 1 天
+function getRunDays(dateStr) {
+    const start = new Date(dateStr + 'T00:00:00')
+    const now = new Date()
+    const oneDay = 1000 * 60 * 60 * 24
+    const days = Math.floor((now.getTime() - start.getTime()) / oneDay) + 1
+    if (days < 1) {
+        return 1
+    }
+    return days
+}
+
+const buildDate = formatBuildDate(LAUNCH_DATE)
+const runDays = getRunDays(LAUNCH_DATE)
 
 // Vite 的批量导入语法：匹配 src/md 下所有 .md 文件
 // query: '?raw' 以纯文本导入；import: 'default' 取默认导出，即文件内容
@@ -399,53 +417,16 @@ div {
 
     .stats {
         display: flex;
+        align-items: center;
         margin-top: 20px;
         padding-top: 16px;
         border-top: 1px solid #2a2f3a;
     }
 
-    .stat {
-        flex: 1;
+    // 左侧文章数：数字、标签竖排
+    .stat_main {
+        flex: 0 0 76px;
         min-width: 0;
-
-        &+.stat {
-            border-left: 1px solid #2a2f3a;
-        }
-
-        .icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            margin: 0 auto 8px;
-            border-radius: 10px;
-
-            svg {
-                width: 18px;
-                height: 18px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.8;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-            }
-        }
-
-        .icon-article {
-            color: #60a5fa;
-            background: rgba(59, 130, 246, 0.16);
-        }
-
-        .icon-category {
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.16);
-        }
-
-        .icon-visitor {
-            color: #34d399;
-            background: rgba(16, 185, 129, 0.16);
-        }
 
         .num {
             display: block;
@@ -453,6 +434,7 @@ div {
             font-weight: 600;
             color: #e6e8eb;
             line-height: 1.3;
+            text-align: center;
         }
 
         .label {
@@ -461,8 +443,77 @@ div {
             font-size: 12px;
             color: #9aa4b2;
             line-height: 1.4;
+            text-align: center;
             white-space: nowrap;
         }
+    }
+
+    // 右侧时间为上下两行排列
+    .stat_times {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 14px;
+        border-left: 1px solid #2a2f3a;
+    }
+
+    .stat_time {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 7px;
+
+            svg {
+                width: 13px;
+                height: 13px;
+            }
+        }
+
+        .label {
+            font-size: 12px;
+            color: #9aa4b2;
+            white-space: nowrap;
+        }
+
+        .value {
+            margin-left: auto;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6e8eb;
+            white-space: nowrap;
+        }
+    }
+
+    .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+
+        svg {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    }
+
+    .icon-date {
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.16);
+    }
+
+    .icon-runtime {
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.16);
     }
 }
 
