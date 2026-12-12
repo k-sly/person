@@ -249,6 +249,7 @@ div {
     display: flex;
     align-items: flex-start;
     gap: 24px;
+    margin-bottom: 20px;
 
     .left {
         width: 300px;
@@ -314,6 +315,7 @@ div {
     border: 1px solid #ececec;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    min-height: 800px;
 
     .articles_header {
         display: flex;
