@@ -552,6 +552,16 @@ div {
 
 // 手机：收紧间距和字号
 @media (max-width: 640px) {
+    // 手机端隐藏两张头部图片，只保留导航和标题
+    .header {
+        min-height: 150px;
+
+        .bg_img,
+        .overlay_img {
+            display: none;
+        }
+    }
+
     .container {
         margin: 12px auto;
         padding: 0 16px;
