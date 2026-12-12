@@ -1,6 +1,6 @@
 ---
 title: 用 Vite 做一个 Markdown 文章列表
-date: 2026-12-12
+date: 2026-12-12 10:40
 tags: [前端, Vite]
 ---
 

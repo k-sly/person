@@ -86,7 +86,7 @@ onMounted(async () => {
 .article_page {
     min-height: 100vh;
     padding-bottom: 40px;
-    background: #f7f8fa;
+    background: #0f1115;
 }
 
 .article_nav {
@@ -97,15 +97,15 @@ onMounted(async () => {
     align-items: center;
     height: 56px;
     padding: 0 24px;
-    background: #fff;
-    border-bottom: 1px solid #ececec;
+    background: #171a21;
+    border-bottom: 1px solid #2a2f3a;
 }
 
 .back_link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #555;
+    color: #9aa4b2;
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s;
@@ -121,7 +121,7 @@ onMounted(async () => {
     }
 
     &:hover {
-        color: #3b82f6;
+        color: #60a5fa;
     }
 }
 
@@ -133,8 +133,8 @@ onMounted(async () => {
 
 .article_card {
     padding: 40px 44px 48px;
-    background: #fff;
-    border: 1px solid #ececec;
+    background: #171a21;
+    border: 1px solid #2a2f3a;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
@@ -143,7 +143,7 @@ onMounted(async () => {
     margin: 0;
     font-size: 28px;
     font-weight: 700;
-    color: #1f1f1f;
+    color: #e6e8eb;
     line-height: 1.4;
 }
 
@@ -154,25 +154,25 @@ onMounted(async () => {
     gap: 8px;
     margin-top: 12px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid #2a2f3a;
 }
 
 .detail_date {
     font-size: 13px;
-    color: #aaa;
+    color: #8b949e;
 }
 
 .detail_tag {
     padding: 2px 8px;
     font-size: 12px;
-    color: #3b82f6;
-    background: #eff6ff;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.16);
     border-radius: 999px;
 }
 
 .detail_content {
     margin-top: 24px;
-    color: #333;
+    color: #c9d1d9;
     font-size: 15px;
     line-height: 1.9;
     word-break: break-word;
@@ -181,7 +181,7 @@ onMounted(async () => {
     :deep(h2),
     :deep(h3) {
         margin: 28px 0 12px;
-        color: #1f1f1f;
+        color: #e6e8eb;
         font-weight: 600;
         line-height: 1.5;
 
@@ -203,7 +203,7 @@ onMounted(async () => {
     }
 
     :deep(a) {
-        color: #3b82f6;
+        color: #60a5fa;
         text-decoration: none;
 
         &:hover {
@@ -224,14 +224,16 @@ onMounted(async () => {
     :deep(blockquote) {
         margin: 16px 0;
         padding: 4px 16px;
-        color: #666;
-        background: #f7f9ff;
-        border-left: 3px solid #d6e4ff;
+        color: #9aa4b2;
+        background: rgba(59, 130, 246, 0.08);
+        border-left: 3px solid rgba(59, 130, 246, 0.45);
     }
 
     :deep(code) {
         padding: 2px 6px;
-        background: #f5f5f5;
+        color: #e6edf3;
+        background: #232833;
+        border: 1px solid #2a2f3a;
         border-radius: 4px;
         font-family: ui-monospace, Consolas, monospace;
         font-size: 14px;
@@ -241,15 +243,31 @@ onMounted(async () => {
         margin: 16px 0;
         padding: 18px 20px;
         overflow-x: auto;
-        background: #1f2428;
-        border-radius: 8px;
+        background: #161b22;
+        border: 1px solid #2a2f3a;
+        border-radius: 10px;
 
         code {
             padding: 0;
             background: transparent;
+            border: none;
             color: #e6edf3;
             font-size: 15px;
             line-height: 1.8;
+        }
+
+        // 滚动条也统一成暗色，避免亮色滚动条破坏观感
+        &::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #3b4250;
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
         }
     }
 

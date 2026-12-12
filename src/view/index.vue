@@ -245,11 +245,10 @@ div {
 
 .container {
     width: 1200px;
-    margin: 0 auto;
+    margin: 20px auto;
     display: flex;
     align-items: flex-start;
     gap: 24px;
-    margin-bottom: 20px;
 
     .left {
         width: 300px;
@@ -265,8 +264,8 @@ div {
 
 .notice {
     padding: 20px 24px;
-    background: #fff;
-    border: 1px solid #ececec;
+    background: #171a21;
+    border: 1px solid #2a2f3a;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 
@@ -282,13 +281,13 @@ div {
         gap: 8px;
         font-size: 16px;
         font-weight: 600;
-        color: #1f1f1f;
+        color: #e6e8eb;
 
         svg {
             width: 18px;
             height: 18px;
             fill: none;
-            stroke: #3b82f6;
+            stroke: #60a5fa;
             stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -297,22 +296,22 @@ div {
 
     .notice_date {
         font-size: 12px;
-        color: #aaa;
+        color: #8b949e;
     }
 
     .notice_text {
         margin: 12px 0 0;
         font-size: 14px;
         line-height: 1.8;
-        color: #666;
+        color: #b0b8c4;
     }
 }
 
 .articles {
     margin-top: 24px;
     padding: 20px 24px 24px;
-    background: #fff;
-    border: 1px solid #ececec;
+    background: #171a21;
+    border: 1px solid #2a2f3a;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     min-height: 800px;
@@ -327,12 +326,12 @@ div {
         margin: 0;
         font-size: 18px;
         font-weight: 600;
-        color: #1f1f1f;
+        color: #e6e8eb;
     }
 
     .articles_count {
         font-size: 12px;
-        color: #aaa;
+        color: #8b949e;
     }
 
     .article_list {
@@ -346,13 +345,13 @@ div {
 
     .article_item {
         padding: 16px 18px;
-        border: 1px solid #f0f0f0;
+        border: 1px solid #2a2f3a;
         border-radius: 10px;
         cursor: pointer;
         transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 
         &:hover {
-            border-color: #d6e4ff;
+            border-color: rgba(59, 130, 246, 0.45);
             box-shadow: 0 6px 16px rgba(59, 130, 246, 0.08);
             transform: translateY(-2px);
         }
@@ -368,7 +367,7 @@ div {
         margin: 0;
         font-size: 16px;
         font-weight: 600;
-        color: #1f1f1f;
+        color: #e6e8eb;
         line-height: 1.5;
     }
 
@@ -377,7 +376,7 @@ div {
         margin: 6px 0 0;
         overflow: hidden;
         font-size: 13px;
-        color: #888;
+        color: #9aa4b2;
         line-height: 1.7;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -393,14 +392,14 @@ div {
 
     .article_date {
         font-size: 12px;
-        color: #aaa;
+        color: #8b949e;
     }
 
     .article_tag {
         padding: 2px 8px;
         font-size: 12px;
-        color: #3b82f6;
-        background: #eff6ff;
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.16);
         border-radius: 999px;
     }
 }
@@ -408,8 +407,8 @@ div {
 .info_card {
     width: 100%;
     padding: 24px 20px;
-    background: #fff;
-    border: 1px solid #ececec;
+    background: #171a21;
+    border: 1px solid #2a2f3a;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     text-align: center;
@@ -423,9 +422,9 @@ div {
         margin: 0 auto 12px;
         border-radius: 50%;
         object-fit: cover;
-        background: #f5f5f5;
-        border: 2px solid #f0f0f0;
-        color: #8a8a8a;
+        background: #232833;
+        border: 2px solid #2a2f3a;
+        color: #9aa4b2;
         font-size: 28px;
         font-weight: 600;
         overflow: hidden;
@@ -435,7 +434,7 @@ div {
         display: block;
         font-size: 16px;
         font-weight: 600;
-        color: #1f1f1f;
+        color: #e6e8eb;
         line-height: 1.4;
     }
 
@@ -443,7 +442,7 @@ div {
         display: block;
         margin-top: 4px;
         font-size: 13px;
-        color: #999;
+        color: #9aa4b2;
         line-height: 1.4;
     }
 
@@ -451,7 +450,7 @@ div {
         display: flex;
         margin-top: 20px;
         padding-top: 16px;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid #2a2f3a;
     }
 
     .stat {
@@ -459,7 +458,7 @@ div {
         min-width: 0;
 
         & + .stat {
-            border-left: 1px solid #f0f0f0;
+            border-left: 1px solid #2a2f3a;
         }
 
         .icon {
@@ -483,25 +482,25 @@ div {
         }
 
         .icon-article {
-            color: #3b82f6;
-            background: #eff6ff;
+            color: #60a5fa;
+            background: rgba(59, 130, 246, 0.16);
         }
 
         .icon-category {
-            color: #f59e0b;
-            background: #fffbeb;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.16);
         }
 
         .icon-visitor {
-            color: #10b981;
-            background: #ecfdf5;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.16);
         }
 
         .num {
             display: block;
             font-size: 20px;
             font-weight: 600;
-            color: #1f1f1f;
+            color: #e6e8eb;
             line-height: 1.3;
         }
 
@@ -509,7 +508,7 @@ div {
             display: block;
             margin-top: 2px;
             font-size: 12px;
-            color: #999;
+            color: #9aa4b2;
             line-height: 1.4;
             white-space: nowrap;
         }
