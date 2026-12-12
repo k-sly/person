@@ -1,0 +1,58 @@
+@use "sass:math";
+@use "sass:string";
+
+@function getShadow($n) {
+  $shadows: '#{math.random(100)}vw #{math.random(100)}vh rgba(210, 230, 255, 0.85)';
+
+  @for $i from 2 through $n {
+    $w:math.random(100);
+    $h:math.random(100);
+    $opacity:math.random();//随机透明度
+
+    $shadows: '#{$shadows}, #{$w}vw #{$h}vh rgba(210, 230, 255, 0.85)'
+  }
+
+  @return string.unquote($shadows)
+}
+
+$duration: 50s;
+$count: 500;
+$size: 10px;
+
+@for $i from 1 through 3 {
+  $duration: math.floor($duration*1.2);
+  $count: math.floor(math.div($count, 2));
+  $size: math.div($size, 1.5);
+
+  .s#{$i} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1; // 统一沉到内容下方，内容块不必再逐个加 z-index
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    animation: moveUp $duration linear infinite,twinkle 2s linear infinite;
+    box-shadow: getShadow($count);
+
+    &::after {
+      content: '';
+      position: fixed;
+      top: 100vh;
+      left: 0;
+      width: $size;
+      height: $size;
+      border-radius: inherit;
+      box-shadow: inherit;
+    }
+
+  }
+}
+
+
+@keyframes moveUp {
+  100% {
+    transform: translateY(-100vh);
+  }
+
+}

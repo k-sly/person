@@ -1,17 +1,21 @@
 <template>
     <div class="index">
+        <div>
+            <div class="s1"></div>
+            <div class="s2"></div>
+            <div class="s3"></div>
+        </div>
         <div class="header">
-            <div class="nav">
-                <span>个人博客</span>
-            </div>
+            <NavBar />
             <span class="title">记录，让成长有迹可循</span>
-            <img src="../image/header.png" alt="" srcset="">
+            <img class="bg_img" src="../image/header.png" alt="" srcset="">
+            <img class="overlay_img" src="../image/绿幕.png" alt="" srcset="">
         </div>
         <div class="container">
             <div class="left">
                 <div class="info_card">
-                    <div class="avatar">博</div>
-                    <span class="name">你的名字</span>
+                    <div class="avatar">K</div>
+                    <span class="name">K Sir</span>
                     <span class="desc">热爱学习，持续记录</span>
                     <div class="stats">
                         <div class="stat">
@@ -28,7 +32,8 @@
                         <div class="stat">
                             <span class="icon icon-category">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+                                    <path
+                                        d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
                                 </svg>
                             </span>
                             <span class="num">0</span>
@@ -85,6 +90,7 @@
 </template>
 <script setup>
 import { onMounted, ref } from 'vue'
+import NavBar from '../components/nav_bar.vue'
 import { parseFrontMatter, parseTags } from '../utils/markdown'
 
 // Vite 的批量导入语法：匹配 src/md 下所有 .md 文件
@@ -187,8 +193,9 @@ onMounted(async () => {
 })
 </script>
 <style lang="scss" scoped>
+@use "../style/background.scss";
 .index {
-    width: 100vw;
+    width: 100%;
     min-height: 100vh;
 }
 
@@ -200,23 +207,6 @@ div {
 .header {
     width: 100%;
     position: relative;
-
-    .nav {
-        width: 100%;
-        height: 50px;
-        position: absolute;
-        background-color: rgba(0, 0, 0, 0.28);
-        display: flex;
-        align-items: center;
-        z-index: 1;
-
-        span {
-            color: white;
-            margin-left: 100px;
-            font-weight: bold;
-        }
-
-    }
 
     .title {
         position: absolute;
@@ -238,13 +228,29 @@ div {
         width: 100%;
         display: block;
         // 底部渐变透明：上部保持可见，向下逐渐淡出
-        -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+    }
+
+    .bg_img{
+        opacity: 0.8;
+    }
+
+    // 上层图片：绝对定位盖在 header.png 上，尺寸跟随底层图片
+    .overlay_img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+  
     }
 }
 
 .container {
     width: 1200px;
+    max-width: 100%;
     margin: 20px auto;
     display: flex;
     align-items: flex-start;
@@ -457,7 +463,7 @@ div {
         flex: 1;
         min-width: 0;
 
-        & + .stat {
+        &+.stat {
             border-left: 1px solid #2a2f3a;
         }
 
@@ -512,6 +518,61 @@ div {
             line-height: 1.4;
             white-space: nowrap;
         }
+    }
+}
+
+// 视口不足 1200px 时，内容区改为自适应并留出左右边距
+@media (max-width: 1240px) {
+    .container {
+        width: 100%;
+        padding: 0 24px;
+    }
+}
+
+// 平板及以下：信息卡与文章列表改为上下排列
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 16px;
+
+        .left {
+            width: 100%;
+            max-height: none;
+        }
+    }
+
+    .articles {
+        min-height: auto;
+    }
+
+    .header .title {
+        letter-spacing: 0.12em;
+    }
+}
+
+// 手机：收紧间距和字号
+@media (max-width: 640px) {
+    .container {
+        margin: 12px auto;
+        padding: 0 16px;
+    }
+
+    .header .title {
+        font-size: 20px;
+        letter-spacing: 0.08em;
+    }
+
+    .info_card {
+        padding: 18px 16px;
+    }
+
+    .notice {
+        padding: 16px 18px;
+    }
+
+    .articles {
+        margin-top: 16px;
+        padding: 16px 18px 20px;
     }
 }
 </style>
