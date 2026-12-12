@@ -1,16 +1,6 @@
 <template>
     <div class="index">
-        <div>
-            <div class="s1"></div>
-            <div class="s2"></div>
-            <div class="s3"></div>
-        </div>
-        <div class="header">
-            <NavBar />
-            <span class="title">记录，让成长有迹可循</span>
-            <img class="bg_img" src="../image/header.webp" alt="" srcset="">
-            <img class="overlay_img" src="../image/绿幕.webp" alt="" srcset="">
-        </div>
+        <PageHeader />
         <div class="container">
             <div class="left">
                 <div class="info_card">
@@ -90,7 +80,7 @@
 </template>
 <script setup>
 import { onMounted, ref } from 'vue'
-import NavBar from '../components/nav_bar.vue'
+import PageHeader from '../components/page_header.vue'
 import { parseFrontMatter, parseTags } from '../utils/markdown'
 
 // Vite 的批量导入语法：匹配 src/md 下所有 .md 文件
@@ -193,7 +183,6 @@ onMounted(async () => {
 })
 </script>
 <style lang="scss" scoped>
-@use "../style/background.scss";
 .index {
     width: 100%;
     min-height: 100vh;
@@ -202,50 +191,6 @@ onMounted(async () => {
 div {
     // border: 1px solid pink;
     box-sizing: border-box;
-}
-
-.header {
-    width: 100%;
-    position: relative;
-
-    .title {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1;
-        color: #fff;
-        font-size: clamp(24px, 4vw, 44px);
-        font-weight: 600;
-        letter-spacing: 0.2em;
-        line-height: 1.2;
-        white-space: nowrap;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        pointer-events: none;
-    }
-
-    img {
-        width: 100%;
-        display: block;
-        // 底部渐变透明：上部保持可见，向下逐渐淡出
-        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
-    }
-
-    .bg_img{
-        opacity: 0.8;
-    }
-
-    // 上层图片：绝对定位盖在 header.webp 上，尺寸跟随底层图片
-    .overlay_img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-  
-    }
 }
 
 .container {
@@ -544,32 +489,13 @@ div {
     .articles {
         min-height: auto;
     }
-
-    .header .title {
-        letter-spacing: 0.12em;
-    }
 }
 
 // 手机：收紧间距和字号
 @media (max-width: 640px) {
-    // 手机端隐藏两张头部图片，只保留导航和标题
-    .header {
-        min-height: 150px;
-
-        .bg_img,
-        .overlay_img {
-            display: none;
-        }
-    }
-
     .container {
         margin: 12px auto;
         padding: 0 16px;
-    }
-
-    .header .title {
-        font-size: 20px;
-        letter-spacing: 0.08em;
     }
 
     .info_card {

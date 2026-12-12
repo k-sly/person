@@ -86,7 +86,6 @@ onMounted(async () => {
 .article_page {
     min-height: 100vh;
     padding-bottom: 40px;
-    background: #0f1115;
 }
 
 .article_nav {

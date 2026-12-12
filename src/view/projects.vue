@@ -95,7 +95,6 @@ const projects = [
 .projects_page {
     min-height: 100vh;
     padding-bottom: 48px;
-    background: #0f1115;
 }
 
 .projects_container {

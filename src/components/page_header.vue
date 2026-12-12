@@ -2,12 +2,13 @@
     <div class="header">
         <NavBar />
         <span class="header_title">记录，让成长有迹可循</span>
-        <img src="../image/header.webp" alt="" srcset="">
+        <img class="bg_img" src="../image/header.webp" alt="" srcset="">
+        <img class="overlay_img" src="../image/绿幕.webp" alt="" srcset="">
     </div>
 </template>
 
 <script setup>
-// 通用页面头部：导航栏 + 居中标题 + 头图，供需要顶部横幅的页面复用
+// 通用页面头部：导航栏 + 居中标题 + 双层头图，所有页面统一使用同一套效果
 import NavBar from './nav_bar.vue'
 </script>
 
@@ -23,7 +24,7 @@ import NavBar from './nav_bar.vue'
         transform: translate(-50%, -50%);
         z-index: 1;
         color: #fff;
-        font-size: 16px;
+        font-size: clamp(24px, 4vw, 44px);
         font-weight: 600;
         letter-spacing: 0.2em;
         line-height: 1.2;
@@ -36,18 +37,45 @@ import NavBar from './nav_bar.vue'
         width: 100%;
         display: block;
         // 底部渐变透明：上部保持可见，向下逐渐淡出
-        -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+    }
+
+    // 底层图片稍微压暗，让上层图片更突出
+    .bg_img {
+        opacity: 0.8;
+    }
+
+    // 上层图片：绝对定位盖在 header.webp 上，尺寸跟随底层图片
+    .overlay_img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 }
 
-// 手机端隐藏头图，保留抬头留白，避免标题压到导航栏
+// 平板：收窄标题字距
+@media (max-width: 900px) {
+    .header .header_title {
+        letter-spacing: 0.12em;
+    }
+}
+
+// 手机：隐藏头图，保留抬头留白，避免标题压到导航栏
 @media (max-width: 640px) {
     .header {
         min-height: 150px;
 
         img {
             display: none;
+        }
+
+        .header_title {
+            font-size: 20px;
+            letter-spacing: 0.08em;
         }
     }
 }
