@@ -1,10 +1,6 @@
 <template>
     <div class="projects_page">
-        <div class="header">
-            <NavBar />
-            <span class="header_title">记录，让成长有迹可循</span>
-            <img src="../image/header.webp" alt="" srcset="">
-        </div>
+        <PageHeader />
 
         <div class="projects_container">
             <div class="page_header">
@@ -60,7 +56,7 @@
 </template>
 
 <script setup>
-import NavBar from '../components/nav_bar.vue'
+import PageHeader from '../components/page_header.vue'
 
 // 项目数据，新增项目时在数组里追加一项即可
 // accent 对应下面的配色类，paths 是图标里每个 path 的 d 属性
@@ -100,35 +96,6 @@ const projects = [
     min-height: 100vh;
     padding-bottom: 48px;
     background: #0f1115;
-}
-
-.header {
-    width: 100%;
-    position: relative;
-
-    .header_title {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1;
-        color: #fff;
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: 0.2em;
-        line-height: 1.2;
-        white-space: nowrap;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        pointer-events: none;
-    }
-
-    img {
-        width: 100%;
-        display: block;
-        // 底部渐变透明：上部保持可见，向下逐渐淡出
-        -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
-    }
 }
 
 .projects_container {
