@@ -3,7 +3,7 @@
         <div class="header">
             <NavBar />
             <span class="header_title">记录，让成长有迹可循</span>
-            <img src="../image/header.png" alt="" srcset="">
+            <img src="../image/header.webp" alt="" srcset="">
         </div>
 
         <div class="projects_container">

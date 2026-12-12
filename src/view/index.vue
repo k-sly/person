@@ -8,8 +8,8 @@
         <div class="header">
             <NavBar />
             <span class="title">记录，让成长有迹可循</span>
-            <img class="bg_img" src="../image/header.png" alt="" srcset="">
-            <img class="overlay_img" src="../image/绿幕.png" alt="" srcset="">
+            <img class="bg_img" src="../image/header.webp" alt="" srcset="">
+            <img class="overlay_img" src="../image/绿幕.webp" alt="" srcset="">
         </div>
         <div class="container">
             <div class="left">
@@ -236,7 +236,7 @@ div {
         opacity: 0.8;
     }
 
-    // 上层图片：绝对定位盖在 header.png 上，尺寸跟随底层图片
+    // 上层图片：绝对定位盖在 header.webp 上，尺寸跟随底层图片
     .overlay_img {
         position: absolute;
         top: 0;
