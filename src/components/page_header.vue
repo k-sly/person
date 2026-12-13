@@ -43,14 +43,22 @@ import NavBar from './nav_bar.vue'
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: 1;
-        color: #fff;
         font-size: clamp(24px, 4vw, 44px);
         font-weight: 600;
         letter-spacing: 0.2em;
         line-height: 1.2;
         white-space: nowrap;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
         pointer-events: none;
+        // 白到浅蓝的渐变文字，配合缓慢流光，保持简约大气
+        background: linear-gradient(100deg, #ffffff 0%, #e8f1ff 30%, #93c5fd 50%, #e8f1ff 70%, #ffffff 100%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        // 深色投影保证可读性，浅蓝光晕让标题更通透
+        filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 16px rgba(147, 197, 253, 0.3));
+        animation: titleShine 8s linear infinite;
     }
 
     img {
@@ -77,10 +85,28 @@ import NavBar from './nav_bar.vue'
     }
 }
 
+// 标题流光：渐变背景缓慢横向扫过
+@keyframes titleShine {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
 // 平板：收窄标题字距
 @media (max-width: 900px) {
     .header .header_title {
         letter-spacing: 0.12em;
+    }
+}
+
+// 用户系统偏好减少动效时，关闭流光
+@media (prefers-reduced-motion: reduce) {
+    .header .header_title {
+        animation: none;
     }
 }
 

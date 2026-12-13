@@ -3,38 +3,20 @@
         <PageHeader />
         <div class="container">
             <div class="left">
-                <div class="info_card">
-                    <div class="avatar">K</div>
-                    <span class="name">K Sir</span>
-                    <span class="desc">热爱学习，持续记录</span>
-                    <div class="stats">
-                        <div class="stat_main">
-                            <span class="num">{{ mdList.length }}</span>
-                            <span class="label">文章</span>
-                        </div>
-                        <div class="stat_times">
-                            <div class="stat_time">
-                                <span class="icon icon-date">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <rect x="3" y="5" width="18" height="16" rx="2" />
-                                        <path d="M8 3v4M16 3v4M3 11h18" />
-                                    </svg>
-                                </span>
-                                <span class="label">建站时间</span>
-                                <span class="value">{{ buildDate }}</span>
-                            </div>
-                            <div class="stat_time">
-                                <span class="icon icon-runtime">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M12 7v5l3 2" />
-                                    </svg>
-                                </span>
-                                <span class="label">运营时间</span>
-                                <span class="value">{{ runDays }} 天</span>
-                            </div>
-                        </div>
+                <InfoCard />
+                <div class="time_card">
+                    <div class="time_header">
+                        <span class="time_title">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                            当前时间
+                        </span>
+                        <span class="time_zone">本地时间</span>
                     </div>
+                    <div class="time_clock">{{ currentTime }}</div>
+                    <div class="time_date">{{ currentDate }}</div>
                 </div>
                 <div class="tag_card">
                     <div class="tag_header">
@@ -80,7 +62,10 @@
                     <ul class="article_list">
                         <li v-for="item in articles" :key="item.path" class="article_item">
                             <router-link class="article_link" :to="`/article/${item.name}`">
-                                <h3 class="article_title">{{ item.title }}</h3>
+                                <div class="article_head">
+                                    <span v-if="item.no" class="article_no">{{ item.no }}</span>
+                                    <h3 class="article_title">{{ item.title }}</h3>
+                                </div>
                                 <p class="article_summary">{{ item.summary }}</p>
                                 <div class="article_meta">
                                     <span class="article_date">{{ item.date }}</span>
@@ -95,32 +80,10 @@
     </div>
 </template>
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import PageHeader from '../components/page_header.vue'
+import InfoCard from '../components/info_card.vue'
 import { parseFrontMatter, parseTags } from '../utils/markdown'
-
-// 建站日期：运营时间从这里开始计算
-const LAUNCH_DATE = '2026-12-12'
-
-// 把 2026-12-12 显示成 2026.12.12，更紧凑
-function formatBuildDate(dateStr) {
-    return dateStr.split('-').join('.')
-}
-
-// 计算已经运营的天数，建站当天算第 1 天
-function getRunDays(dateStr) {
-    const start = new Date(dateStr + 'T00:00:00')
-    const now = new Date()
-    const oneDay = 1000 * 60 * 60 * 24
-    const days = Math.floor((now.getTime() - start.getTime()) / oneDay) + 1
-    if (days < 1) {
-        return 1
-    }
-    return days
-}
-
-const buildDate = formatBuildDate(LAUNCH_DATE)
-const runDays = getRunDays(LAUNCH_DATE)
 
 // 左侧标签云：静态数据，size 控制字号形成大小错落的云效果
 const tagCloud = [
@@ -138,12 +101,47 @@ const tagCloud = [
     { name: '调试', cls: 'tag-blue', size: 13 },
 ]
 
+// 当前时间卡片：时间与日期每秒刷新
+const WEEK_TEXT = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+const currentTime = ref('')
+const currentDate = ref('')
+let clockTimer = null
+
+// 数字补零：9 显示成 09
+function pad(num) {
+    if (num < 10) {
+        return '0' + num
+    }
+    return String(num)
+}
+
+function updateNow() {
+    const now = new Date()
+    const hour = pad(now.getHours())
+    const minute = pad(now.getMinutes())
+    const second = pad(now.getSeconds())
+    currentTime.value = hour + ':' + minute + ':' + second
+
+    const year = now.getFullYear()
+    const month = pad(now.getMonth() + 1)
+    const day = pad(now.getDate())
+    const week = WEEK_TEXT[now.getDay()]
+    currentDate.value = year + '.' + month + '.' + day + ' ' + week
+}
+
+onMounted(() => {
+    updateNow()
+    clockTimer = setInterval(updateNow, 1000)
+})
+
+onUnmounted(() => {
+    clearInterval(clockTimer)
+})
+
 // Vite 的批量导入语法：匹配 src/md 下所有 .md 文件
 // query: '?raw' 以纯文本导入；import: 'default' 取默认导出，即文件内容
 // eager: false 懒加载，返回 { 路径: () => Promise<内容> }，首屏不会加载全部文章
 const mdMap = import.meta.glob('../md/*.md', { query: '?raw', import: 'default', eager: false })
-// 所有文章的路径列表，用于左侧信息卡的文章数统计
-const mdList = Object.keys(mdMap)
 
 // 取正文第一段普通文本作为摘要（跳过标题、引用、代码块、列表）
 function getSummary(content) {
@@ -176,6 +174,14 @@ function getSummary(content) {
     return paragraph
 }
 
+// 文章序号：来自 md 的 frontmatter，1 显示成 01，两位对齐更整齐
+function formatNo(no) {
+    if (no < 10) {
+        return '0' + no
+    }
+    return String(no)
+}
+
 // 文章列表数据，初始为空，挂载后异步填充
 const articles = ref([])
 
@@ -201,11 +207,18 @@ async function loadArticle(path) {
         date = ''
     }
 
+    // 文章序号：写在 md 的 frontmatter 里，没有就不显示
+    let no = ''
+    if (meta.no) {
+        no = formatNo(Number(meta.no))
+    }
+
     return {
         path,
         name,
         title,
         date,
+        no,
         tags: parseTags(meta.tags),
         summary: getSummary(content),
     }
@@ -222,7 +235,7 @@ onMounted(async () => {
     }
     const list = await Promise.all(tasks)
 
-    // 按日期倒序：日期大的（更新的）排在前面
+    // 展示顺序仍按日期倒序：日期大的（更新的）排在前面
     list.sort((a, b) => {
         if (a.date > b.date) {
             return -1
@@ -368,7 +381,28 @@ div {
         text-decoration: none;
     }
 
+    .article_head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    // 文章序号：亮蓝底白字，保证在列表里足够醒目
+    .article_no {
+        flex-shrink: 0;
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.8;
+        color: #ffffff;
+        background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
+    }
+
     .article_title {
+        flex: 1;
+        min-width: 0;
         margin: 0;
         font-size: 16px;
         font-weight: 600;
@@ -409,147 +443,58 @@ div {
     }
 }
 
-.info_card {
-    width: 100%;
-    padding: 24px 20px;
+.time_card {
+    margin-top: 24px;
+    padding: 20px;
     background: #171a21;
     border: 1px solid #2a2f3a;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-    text-align: center;
 
-    .avatar {
+    .time_header {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 12px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: #232833;
-        border: 2px solid #2a2f3a;
-        color: #9aa4b2;
-        font-size: 28px;
-        font-weight: 600;
-        overflow: hidden;
+        justify-content: space-between;
     }
 
-    .name {
-        display: block;
+    .time_title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         font-size: 16px;
         font-weight: 600;
         color: #e6e8eb;
-        line-height: 1.4;
-    }
-
-    .desc {
-        display: block;
-        margin-top: 4px;
-        font-size: 13px;
-        color: #9aa4b2;
-        line-height: 1.4;
-    }
-
-    .stats {
-        display: flex;
-        align-items: center;
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px solid #2a2f3a;
-    }
-
-    // 左侧文章数：数字、标签竖排
-    .stat_main {
-        flex: 0 0 76px;
-        min-width: 0;
-
-        .num {
-            display: block;
-            font-size: 20px;
-            font-weight: 600;
-            color: #e6e8eb;
-            line-height: 1.3;
-            text-align: center;
-        }
-
-        .label {
-            display: block;
-            margin-top: 2px;
-            font-size: 12px;
-            color: #9aa4b2;
-            line-height: 1.4;
-            text-align: center;
-            white-space: nowrap;
-        }
-    }
-
-    // 右侧时间为上下两行排列
-    .stat_times {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding-left: 14px;
-        border-left: 1px solid #2a2f3a;
-    }
-
-    .stat_time {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-
-        .icon {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-            border-radius: 7px;
-
-            svg {
-                width: 13px;
-                height: 13px;
-            }
-        }
-
-        .label {
-            font-size: 12px;
-            color: #9aa4b2;
-            white-space: nowrap;
-        }
-
-        .value {
-            margin-left: auto;
-            font-size: 12px;
-            font-weight: 600;
-            color: #e6e8eb;
-            white-space: nowrap;
-        }
-    }
-
-    .icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
 
         svg {
+            width: 18px;
+            height: 18px;
             fill: none;
-            stroke: currentColor;
+            stroke: #60a5fa;
             stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
     }
 
-    .icon-date {
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
+    .time_zone {
+        font-size: 12px;
+        color: #8b949e;
     }
 
-    .icon-runtime {
-        color: #34d399;
-        background: rgba(16, 185, 129, 0.16);
+    .time_clock {
+        margin-top: 14px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        color: #e6e8eb;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .time_date {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #9aa4b2;
     }
 }
 
@@ -669,10 +614,6 @@ div {
         padding: 0 16px;
     }
 
-    .info_card {
-        padding: 18px 16px;
-    }
-
     .notice {
         padding: 16px 18px;
     }
@@ -683,6 +624,11 @@ div {
     }
 
     .tag_card {
+        margin-top: 16px;
+        padding: 16px 18px;
+    }
+
+    .time_card {
         margin-top: 16px;
         padding: 16px 18px;
     }
