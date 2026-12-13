@@ -2,18 +2,11 @@
 
 <template>
   <div id="App">
-    <div class="starfield">
-      <div class="s1"></div>
-      <div class="s2"></div>
-      <div class="s3"></div>
-    </div>
     <RouterView />
   </div>
 </template>
 
 <style lang="scss" scoped>
-@use "./style/background.scss";
-
 #App {
   height: 100vh;
   width: 100%;

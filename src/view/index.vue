@@ -36,6 +36,27 @@
                         </div>
                     </div>
                 </div>
+                <div class="tag_card">
+                    <div class="tag_header">
+                        <span class="tag_title">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+                                <circle cx="7.5" cy="7.5" r="1.5" />
+                            </svg>
+                            标签云
+                        </span>
+                        <span class="tag_count">共 {{ tagCloud.length }} 个</span>
+                    </div>
+                    <div class="tag_cloud">
+                        <span
+                            v-for="tag in tagCloud"
+                            :key="tag.name"
+                            class="tag_item"
+                            :class="tag.cls"
+                            :style="{ fontSize: tag.size + 'px' }"
+                        >{{ tag.name }}</span>
+                    </div>
+                </div>
             </div>
             <div class="right">
                 <div class="notice">
@@ -100,6 +121,22 @@ function getRunDays(dateStr) {
 
 const buildDate = formatBuildDate(LAUNCH_DATE)
 const runDays = getRunDays(LAUNCH_DATE)
+
+// 左侧标签云：静态数据，size 控制字号形成大小错落的云效果
+const tagCloud = [
+    { name: '前端', cls: 'tag-blue', size: 16 },
+    { name: 'Vue', cls: 'tag-green', size: 15 },
+    { name: 'JavaScript', cls: 'tag-yellow', size: 14 },
+    { name: '学习笔记', cls: 'tag-blue', size: 15 },
+    { name: 'CSS', cls: 'tag-pink', size: 13 },
+    { name: '工程化', cls: 'tag-purple', size: 14 },
+    { name: '踩坑记录', cls: 'tag-yellow', size: 13 },
+    { name: '生活随笔', cls: 'tag-green', size: 14 },
+    { name: '读书', cls: 'tag-pink', size: 13 },
+    { name: '效率工具', cls: 'tag-purple', size: 13 },
+    { name: 'Node', cls: 'tag-green', size: 14 },
+    { name: '调试', cls: 'tag-blue', size: 13 },
+]
 
 // Vite 的批量导入语法：匹配 src/md 下所有 .md 文件
 // query: '?raw' 以纯文本导入；import: 'default' 取默认导出，即文件内容
@@ -222,7 +259,6 @@ div {
     .left {
         width: 300px;
         flex-shrink: 0;
-        max-height: 600px;
     }
 
     .right {
@@ -517,6 +553,91 @@ div {
     }
 }
 
+.tag_card {
+    margin-top: 24px;
+    padding: 20px;
+    background: #171a21;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+
+    .tag_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tag_title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #e6e8eb;
+
+        svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: #60a5fa;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    }
+
+    .tag_count {
+        font-size: 12px;
+        color: #8b949e;
+    }
+
+    .tag_cloud {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        margin-top: 16px;
+    }
+
+    .tag_item {
+        padding: 3px 10px;
+        line-height: 1.4;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+
+    // 多色标签，与站点深色底保持协调
+    .tag-blue {
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.16);
+    }
+
+    .tag-green {
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.16);
+    }
+
+    .tag-yellow {
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.16);
+    }
+
+    .tag-pink {
+        color: #f472b6;
+        background: rgba(236, 72, 153, 0.16);
+    }
+
+    .tag-purple {
+        color: #a78bfa;
+        background: rgba(139, 92, 246, 0.16);
+    }
+}
+
 // 视口不足 1200px 时，内容区改为自适应并留出左右边距
 @media (max-width: 1240px) {
     .container {
@@ -533,7 +654,6 @@ div {
 
         .left {
             width: 100%;
-            max-height: none;
         }
     }
 
@@ -560,6 +680,11 @@ div {
     .articles {
         margin-top: 16px;
         padding: 16px 18px 20px;
+    }
+
+    .tag_card {
+        margin-top: 16px;
+        padding: 16px 18px;
     }
 }
 </style>
