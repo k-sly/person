@@ -119,6 +119,11 @@ import NavBar from './nav_bar.vue'
             display: none;
         }
 
+        // 手机端头图隐藏后，星空也一并隐藏
+        .starfield {
+            display: none;
+        }
+
         .header_title {
             font-size: 20px;
             letter-spacing: 0.08em;
